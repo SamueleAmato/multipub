@@ -1,0 +1,11 @@
+#!/bin/bash
+
+push_mastodon() {
+	local response
+	response=$(curl -s -X POST "${MASTODON_DOMAIN}/api/v1/statuses" \
+	  -H "Authorization: Bearer $MASTODON_TOKEN" \
+	  -F "status=$BODY" \
+	  -F "visibility=public")
+
+	[[ $response == *error* ]] && failed+=("mastodon")
+}

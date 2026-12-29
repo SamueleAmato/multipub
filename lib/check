@@ -1,0 +1,30 @@
+#!/bin/bash
+
+[[ -f "$MULTIPUB_CONFIG_PATH" ]] || {
+  echo "Config file not found."
+  exit 1
+}
+
+[[ -z "$BODY" ]] && {
+	echo "No body specified, use --body to specify the body or see --help for other way to specify it."
+	exit 1
+}
+
+source "$MULTIPUB_CONFIG_PATH" 2> /dev/null || {
+  echo "Failed to load the config file due to syntax error."
+  exit 1
+}
+
+check_mastodon() {
+	[[ -n $MASTODON_TOKEN && -n $MASTODON_DOMAIN ]] || {
+		echo "Error: mastodon configuration not found."
+		exit 1
+	} 
+} 
+
+check_telegram() {
+	[[ -n $TELEGRAM_BOT_TOKEN && -n $TELEGRAM_CHANNEL_ID ]] || {
+		echo "Error: telegram configuration not found."
+		exit 1
+	} 
+}
