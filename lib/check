@@ -1,30 +1,21 @@
 #!/bin/bash
 
-[[ -f "$MULTIPUB_CONFIG_PATH" ]] || {
-  echo "Config file not found."
-  exit 1
-}
+[[ -f "$MULTIPUB_CONFIG_PATH" ]] || err_config_missing
 
-[[ -z "$BODY" ]] && {
-	echo "No body specified, use --body to specify the body or see --help for other way to specify it."
-	exit 1
-}
+source "$MULTIPUB_CONFIG_PATH" 2> /dev/null || err_config_syntax
 
-source "$MULTIPUB_CONFIG_PATH" 2> /dev/null || {
-  echo "Failed to load the config file due to syntax error."
-  exit 1
-}
+[[ -z "$BODY" ]] && err_missing_body
+
 
 check_mastodon() {
-	[[ -n $MASTODON_TOKEN && -n $MASTODON_DOMAIN ]] || {
-		echo "Error: mastodon configuration not found."
-		exit 1
-	} 
+	[[ -n $MASTODON_TOKEN && -n $MASTODON_DOMAIN ]] || err_platform_missing_config "Mastodon"
+	# TODO: Add --aon (all or nothing), check here if api creds work instead of checking in push_* fucntion calling err_api()
 } 
 
 check_telegram() {
-	[[ -n $TELEGRAM_BOT_TOKEN && -n $TELEGRAM_CHANNEL_ID ]] || {
-		echo "Error: telegram configuration not found."
-		exit 1
-	} 
+	[[ -n $TELEGRAM_TOKEN && -n $TELEGRAM_CHAT_ID ]] || err_platform_missing_config "Telegram"
+}
+
+check_discord() {
+	[[ -n $DISCORD_WEBHOOK_URL ]] || err_platform_missing_config "Discord"
 }

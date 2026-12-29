@@ -7,5 +7,28 @@ push_mastodon() {
 	  -F "status=$BODY" \
 	  -F "visibility=public")
 
-	[[ $response == *error* ]] && failed+=("mastodon")
+	[[ $response == *error* || $? -ne 0 ]] && failed+=("mastodon")
+}
+
+push_telegram() {
+	local response
+
+	response=$(curl -X POST -s "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+	  --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+	  --data-urlencode "text=${BODY}")
+
+	[[ $response == *error* || $? -ne 0 ]] && failed+=("telegram")
+}
+
+
+push_discord() {
+	local response
+
+	response=$(curl -s -X POST "$DISCORD_WEBHOOK_URL" \
+	  -H "Content-Type: application/json" \
+	  -d "{
+	    \"content\": \"$BODY\"
+	}")
+
+	[[ $response == *Invalid* || $? -ne 0 ]] && failed+=("Discord")
 }

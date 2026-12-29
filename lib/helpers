@@ -1,0 +1,13 @@
+#!/bin/bash
+
+print_help() {
+	echo -e """	
+${BOLD}Usage:${RESET} multipub.sh [OPTIONS] --body "message text"
+
+${BOLD}Options:${RESET}
+  -b, --body <text>         Text content to publish
+  -o, --only <platforms>    Comma or space-separated list of platforms (e.g. "mastodon telegram")
+  -h, --help                Show this help message and exit
+	"""
+}
+

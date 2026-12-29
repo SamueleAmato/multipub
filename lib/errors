@@ -1,0 +1,38 @@
+#!/bin/bash
+
+err_config_missing() {
+	echo -e "${RED}Error:${RESET} config file not found at ${BOLD}${MULTIPUB_CONFIG_PATH}${RESET}" >&2
+	exit 1
+}
+
+err_config_syntax() {
+	echo -e "${RED}Error:${RESET} syntax error in config file ${BOLD}${MULTIPUB_CONFIG_PATH}${RESET}" >&2
+	exit 1
+}
+
+err_platform_missing_config() {
+	local platform="$1"
+	echo -e "${RED}Error [${platform}]:${RESET} missing configuration." >&2
+	return 1
+}
+
+err_missing_body() {
+	echo -e "${RED}Error:${RESET} no body specified. Use ${BOLD}-b/--body${RESET}, or see ${BOLD}--help${RESET} for other ways to provide it." >&2
+	exit 1
+}
+
+
+err_invalid_option() {
+	local opt="$1"
+	echo -e "${RED}Error:${RESET} invalid option '${BOLD}${opt}${RESET}'." >&2
+	echo >&2
+	print_help >&2
+	exit 1
+}
+
+err_api() {
+	local platform="$1"
+	local details="$2"
+	echo -e "${RED}API Error [${platform}]:${RESET} ${details:-request failed}" >&2
+	return 1
+}

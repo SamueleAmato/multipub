@@ -9,15 +9,15 @@ while [[ $# -gt 0 ]]; do
       shift 2
       ;;
     --only=*)
-      # Estrae tutto ciò che viene dopo il simbolo "="
       only="${1#*=}"
       shift
       ;;
     -h|--help)
-      usage 0
+     	print_help
+	exit 0
       ;;
     -*)
-      echo "Opzione non valida: $1" >&2
+      err_invalid_option $1
       usage 1
       ;;
     *)
